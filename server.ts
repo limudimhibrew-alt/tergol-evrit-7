@@ -308,7 +308,21 @@ async function startServer() {
     app.use(vite.middlewares);
   } else {
     const distDir = path.resolve(__dirname, 'dist');
-    app.use(express.static(distDir));
+    app.use(
+      express.static(distDir, {
+        setHeaders: (res, filePath) => {
+          const rel = path.relative(distDir, filePath).split(path.sep).join('/');
+          if (/^assets\/index-[\w-]+\.(js|css)$/.test(rel)) {
+            // Built files get a new name whenever their content changes
+            res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+          } else if (/\.(webp|png|jpe?g|pdf)$/.test(rel)) {
+            res.setHeader('Cache-Control', 'public, max-age=604800');
+          } else {
+            res.setHeader('Cache-Control', 'no-cache');
+          }
+        },
+      })
+    );
     app.get('*', (_req, res) => {
       const indexFile = path.join(distDir, 'index.html');
       if (fs.existsSync(indexFile)) {

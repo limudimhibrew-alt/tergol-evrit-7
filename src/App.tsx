@@ -42,9 +42,9 @@ import type {
 } from './types';
 
 const STORAGE_KEY = 'ivrit7-food';
-const STUDENT_PORTAL_IMG = '/assets/aistudio/___________________ae52ce59.png';
-const TEACHER_PORTAL_IMG = '/assets/aistudio/________________________93fa4298.png';
-const FOOTER_LOGO_IMG = '/assets/aistudio/WhatsApp_Image_2026-12-04_at_16.08.26_5be57871.jpeg';
+const STUDENT_PORTAL_IMG = '/assets/img/portal-student.webp';
+const TEACHER_PORTAL_IMG = '/assets/img/portal-teacher.webp';
+const FOOTER_LOGO_IMG = '/assets/img/footer-logo.webp';
 
 const VALID_VIEWS = new Set<ViewId>([
   'home',

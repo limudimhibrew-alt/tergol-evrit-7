@@ -254,7 +254,7 @@ export const TOPICS_CATALOG: TopicCatalogItem[] = [
     "shortTitle": "מאכלים ומסורת",
     "subtitleAr": "المأكولات التقليديّة والتراث",
     "level": "A2 · כיתה ז׳",
-    "imageUrl": "/assets/aistudio/______________________________79289877.png",
+    "imageUrl": "/assets/img/topic-food.webp",
     "imageAlt": "מאכלים ומסורת – פלאפל, חומוס, עלי גפן, לבנה ופיתות",
     "accentColor": "#6d28d9",
     "ringColor": "#06b6d4",
@@ -290,7 +290,7 @@ export const TOPICS_CATALOG: TopicCatalogItem[] = [
     "shortTitle": "יחסי שכנות ושיתוף פעולה",
     "subtitleAr": "علاقات الجيرة والتعاون",
     "level": "A2 · כיתה ז׳",
-    "imageUrl": "/assets/aistudio/________________________6474cb1a.png",
+    "imageUrl": "/assets/img/topic-neighbors.webp",
     "imageAlt": "יחסי שכנות ושיתוף פעולה – עזרה הדדית, כבוד, ערבות הדדית וקהילה חזקה",
     "accentColor": "#0891b2",
     "ringColor": "#7c3aed",
@@ -348,7 +348,7 @@ export const TOPICS_CATALOG: TopicCatalogItem[] = [
     "shortTitle": "יוזמה קטנה, שינוי גדול",
     "subtitleAr": "مبادرة صغيرة، تغيير كبير",
     "level": "A2 · כיתה ז׳",
-    "imageUrl": "/assets/aistudio/121__a93c0a32.png",
+    "imageUrl": "/assets/img/topic-initiative.webp",
     "imageAlt": "יוזמה קטנה, שינוי גדול – נורה עם נבט, ספר פתוח ותלמידים משתפים פעולה",
     "accentColor": "#7c3aed",
     "ringColor": "#10b981",
@@ -401,7 +401,7 @@ export const TOPICS_CATALOG: TopicCatalogItem[] = [
   }
 ];
 
-export const LOGO_URL = "/assets/aistudio/__________________________9364ac33.png";
+export const LOGO_URL = "/assets/img/logo.webp";
 
 export function formatWordPron(word: WordItem): string {
   return `${word.nq} (${word.syllables} · ${word.phoneticAr})`;

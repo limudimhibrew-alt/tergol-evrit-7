@@ -132,7 +132,7 @@ export function TeacherView({
         <div className="bg-white border border-[#e4dcf5] rounded-3xl p-5 sm:p-6 shadow-xs flex flex-col md:flex-row items-center justify-between gap-5">
           <div className="flex items-center gap-4">
             <img
-              src="/assets/aistudio/________________________93fa4298.png"
+              src="/assets/img/portal-teacher.webp"
               alt="מערכת למורה"
               referrerPolicy="no-referrer"
               className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl object-contain bg-[#f8f7ff] border border-[#e4dcf5] p-1 shrink-0"
