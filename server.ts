@@ -225,6 +225,22 @@ async function startServer() {
   const app = express();
   app.use(express.json({ limit: '256kb' }));
 
+  // The GitHub Pages copy of the site uses this server for speech
+  app.use('/api', (req, res, next) => {
+    if (req.headers.origin === 'https://limudimhibrew-alt.github.io') {
+      res.setHeader('Access-Control-Allow-Origin', req.headers.origin);
+      res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+      res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
+      res.setHeader('Access-Control-Max-Age', '86400');
+    }
+    res.setHeader('Vary', 'Origin');
+    if (req.method === 'OPTIONS') {
+      res.sendStatus(204);
+      return;
+    }
+    next();
+  });
+
   app.get('/api/health', (_req, res) => {
     res.json({ ok: true, ttsConfigured: Boolean(process.env.GEMINI_API_KEY), voiceProfiles: Object.keys(VOICE_PROFILES) });
   });

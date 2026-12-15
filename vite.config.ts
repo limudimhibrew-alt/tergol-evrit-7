@@ -5,8 +5,19 @@ import path from 'path';
 import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
+  // "/" on Render; "/tergol-evrit-7/" for the GitHub Pages copy (npm run build:pages)
+  const base = process.env.SITE_BASE || '/';
   return {
+    base,
     plugins: [
+      {
+        name: 'prefix-public-assets',
+        enforce: 'pre' as const,
+        transform(code: string, id: string) {
+          if (base === '/' || !/\/src\/.*\.tsx?$/.test(id)) return null;
+          return { code: code.replace(/(['"`])\/assets\//g, `$1${base}assets/`), map: null };
+        },
+      },
       react(),
       tailwindcss(),
       // Copies src/assets into dist/ so root-relative URLs like

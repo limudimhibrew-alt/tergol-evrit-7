@@ -29,6 +29,7 @@ import {
   TOPICS_CATALOG,
   stampKey,
 } from './data/topics';
+import { API_BASE, wakeApi } from './lib/api';
 import { triggerReaction } from './lib/reactions';
 import { playCorrect } from './lib/sfx';
 import { setTtsRate, stopTts, subscribeTts } from './lib/tts';
@@ -222,7 +223,8 @@ export default function App() {
       if (status === 'error' && err) setTtsError(err);
       else if (status === 'playing' || status === 'loading') setTtsError(null);
     });
-    fetch('/api/health')
+    void wakeApi();
+    fetch(`${API_BASE}/api/health`)
       .then((res) => (res.ok ? res.json() : null))
       .then((data: { ttsConfigured?: boolean } | null) => {
         if (data && data.ttsConfigured === false) {

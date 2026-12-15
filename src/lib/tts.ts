@@ -1,4 +1,5 @@
 import type { TtsLineRequest, TtsStatus } from '../types';
+import { API_BASE, isApiReady, wakeApi } from './api';
 import {
   DEFAULT_VOICE_ID,
   getVoicePersona,
@@ -188,8 +189,21 @@ export async function speakLines(
         return;
       }
 
+      if (!isApiReady()) {
+        // Server is still waking up: use the device's Hebrew voice, or wait if there is none
+        const waking = wakeApi();
+        if (await speakWithBrowserFallback(lines, token, profileId)) {
+          onDone?.();
+          return;
+        }
+        if (token !== playbackToken) return;
+        notify('loading', null);
+        await waking;
+        if (token !== playbackToken) return;
+      }
+
       notify('loading', null);
-      const res = await fetch('/api/tts', {
+      const res = await fetch(`${API_BASE}/api/tts`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ lines, voiceProfile: profileId }),

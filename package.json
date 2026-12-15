@@ -7,6 +7,7 @@
     "dev": "tsx server.ts",
     "start": "node server.ts",
     "build": "vite build",
+    "build:pages": "SITE_BASE=/tergol-evrit-7/ VITE_API_BASE=https://tergol-evrit-grade7.onrender.com vite build --outDir dist-pages",
     "preview": "vite preview",
     "clean": "rm -rf dist server.js",
     "lint": "tsc --noEmit"
