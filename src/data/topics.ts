@@ -401,7 +401,7 @@ export const TOPICS_CATALOG: TopicCatalogItem[] = [
   }
 ];
 
-export const LOGO_URL = "/assets/img/logo.webp";
+export const LOGO_URL = "/assets/img/logo-v2.webp";
 
 export function formatWordPron(word: WordItem): string {
   return `${word.nq} (${word.syllables} · ${word.phoneticAr})`;
