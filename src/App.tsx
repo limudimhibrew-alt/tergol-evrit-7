@@ -577,7 +577,7 @@ export default function App() {
                 {!headerLogoErr && (
                   <img
                     src={LOGO_URL}
-                    alt="סמל מאגר תרגול עברית – כיתה ז׳"
+                    alt="סמל מאגר תרגולים בעברית – כיתה ז׳"
                     referrerPolicy="no-referrer"
                     onError={() => setHeaderLogoErr(true)}
                     className="float-slow w-24 h-24 sm:w-28 sm:h-28 mx-auto rounded-full object-contain bg-white border-2 border-[#e9e2f8] shadow-md p-1"
@@ -587,7 +587,7 @@ export default function App() {
                   <span>עברית כשפה שנייה · כיתה ז׳ · רמה A2</span>
                 </div>
                 <h1 className="text-[clamp(26px,3.8vw,38px)] font-extrabold m-0 bg-gradient-to-l from-[#6d28d9] via-[#7c3aed] to-[#0891b2] bg-clip-text text-transparent">
-                  ברוכים הבאים למאגר התרגול
+                  ברוכים הבאים למאגר התרגולים
                 </h1>
                 <p className="text-[15px] sm:text-[16px] text-[#5c5178] max-w-[580px] mx-auto m-0">
                   בחרו את הכניסה המתאימה לכם כדי להתחיל — מערכת לתלמידים או מערכת למורה:
@@ -710,7 +710,7 @@ export default function App() {
                   ) : (
                     <img
                       src={LOGO_URL}
-                      alt="סמל מאגר תרגול עברית – כיתה ז׳"
+                      alt="סמל מאגר תרגולים בעברית – כיתה ז׳"
                       referrerPolicy="no-referrer"
                       onError={() => setHeaderLogoErr(true)}
                       className="w-14 h-14 sm:w-16 sm:h-16 rounded-full object-contain bg-white border border-[var(--line)] shadow-xs p-0.5"
@@ -720,7 +720,7 @@ export default function App() {
                 <div>
                   <div className="flex flex-wrap items-center gap-2">
                     <h1 className="text-[clamp(20px,3vw,26px)] font-extrabold m-0 text-[var(--ink)]">
-                      מאגר תרגול עברית – כיתה ז׳
+                      מאגר תרגולים בעברית – כיתה ז׳
                     </h1>
                     <span
                       className={`inline-flex items-center gap-1.5 text-[12px] font-bold rounded-full px-3 py-0.5 border ${
@@ -1099,7 +1099,7 @@ export default function App() {
                   <div className="max-w-[1140px] mx-auto space-y-8">
                     <div className="text-center">
                       <h2 className="text-[clamp(22px,3vw,30px)] font-extrabold m-0 mb-1">
-                        בחרו נושא ותתחילו לתרגל
+                        בחרו נושא והתחילו לתרגל
                       </h2>
                       <p className="text-[var(--soft)] text-[14px] m-0 mb-2">
                         לוחצים על המעגל ועוברים בקלות בין הנושאים ·{' '}

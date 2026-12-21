@@ -89,7 +89,7 @@ export function VocabView({
               if (
                 !w.pos.includes('ביטוי') &&
                 !w.pos.includes('שם פועל') &&
-                !w.pos.includes('תואר הפועל') &&
+                !w.pos.includes('תואר פועל') &&
                 !w.pos.includes('צירוף')
               ) {
                 return false;
@@ -270,7 +270,7 @@ export function VocabView({
               <span className="text-[12px] font-bold text-[#5f537a] ml-1">בדיקה עצמית:</span>
               {(
                 [
-                  { id: 'none', label: '👁️ הצג הכל' },
+                  { id: 'none', label: '👁️ הצג הכול' },
                   { id: 'hide-ar', label: '🙈 הסתר ערבית' },
                   { id: 'hide-he', label: '🔇 הסתר עברית' },
                 ] as const
@@ -320,7 +320,7 @@ export function VocabView({
                     : 'bg-white text-[#23143d] border-[#e4dcf5] hover:border-[#06b6d4]'
                 }`}
               >
-                {pos === 'all' ? 'הכל' : pos}
+                {pos === 'all' ? 'הכול' : pos}
               </button>
             ))}
             <button

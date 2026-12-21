@@ -417,7 +417,7 @@ export function MafmarListenView({
 
         <div className="bg-white border border-[#e4dcf5] rounded-2xl p-4">
           <b className="block mb-2 text-[15px] text-[#23143d]">
-            מילות מפתח לפני ההאזנה (לחצו לשמיעת והצגת ההגייה) ·{' '}
+            מילות מפתח לפני ההאזנה (לחצו כדי לשמוע ולראות את ההגייה) ·{' '}
             <span className="ar text-[#5f537a]">كلمات مفتاحيّة قبل الاستماع</span>
           </b>
           <div className="flex flex-wrap gap-2">
@@ -849,7 +849,7 @@ export function ListenPassageView({
 
         <div className="mb-4">
           <b className="block mb-2">
-            מילים לפני ההאזנה (לחצו לשמיעת והצגת ההגייה) ·{' '}
+            מילים לפני ההאזנה (לחצו כדי לשמוע ולראות את ההגייה) ·{' '}
             <span className="ar">كلمات قبل الاستماع</span>
           </b>
           <div className="flex flex-wrap gap-2">

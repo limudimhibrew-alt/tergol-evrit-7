@@ -63,7 +63,7 @@ export function triggerReaction(options?: { pts?: number; big?: boolean }): Reac
     id: nextId++,
     he:
       streak >= 5
-        ? `סופר רצף ×${streak}! בלתי ניתן לעצירה!`
+        ? `סופר רצף ×${streak}! אי אפשר לעצור אותך!`
         : streak >= 3
           ? `רצף אש ×${streak}! ${cheer.he}`
           : cheer.he,

@@ -889,7 +889,7 @@ export function RoomExitDoor({
               </span>
             </div>
             <div className="text-[16px] font-extrabold text-white mt-0.5">
-              סיימתם בחדר הזה? עברו ישר לחדר {((currentIdx + 1) % rooms.length) + 1}: {nextRoom.icon}{' '}
+              סיימתם את החדר הזה? עברו ישר לחדר {((currentIdx + 1) % rooms.length) + 1}: {nextRoom.icon}{' '}
               {nextRoom.title}
             </div>
           </div>

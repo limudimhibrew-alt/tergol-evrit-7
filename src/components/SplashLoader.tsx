@@ -28,7 +28,7 @@ export function SplashLoader({ onDone }: SplashLoaderProps) {
       transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
       onClick={onDone}
       role="status"
-      aria-label="טוען את מאגר תרגול עברית לכיתה ז׳"
+      aria-label="טוען את מאגר תרגולים בעברית לכיתה ז׳"
       className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-gradient-to-b from-[#fffaf2] via-[#f7f2ff] to-[#eafcff] px-6 text-center cursor-pointer overflow-hidden"
     >
       {/* Soft ambient pastel blobs */}
@@ -98,7 +98,7 @@ export function SplashLoader({ onDone }: SplashLoaderProps) {
           ) : (
             <img
               src={LOGO_URL}
-              alt="סמל מאגר תרגול עברית לכיתה ז׳"
+              alt="סמל מאגר תרגולים בעברית לכיתה ז׳"
               referrerPolicy="no-referrer"
               onError={() => setLogoErr(true)}
               className="w-full h-full object-contain"
@@ -118,7 +118,7 @@ export function SplashLoader({ onDone }: SplashLoaderProps) {
           <span>✨ חוכמה, תבונה ודעת · כיתה ז׳</span>
         </div>
         <h1 className="text-[28px] sm:text-[34px] font-extrabold m-0 bg-gradient-to-l from-[#6d28d9] via-[#7c3aed] to-[#0891b2] bg-clip-text text-transparent">
-          מאגר תרגול עברית
+          מאגר תרגולים בעברית
         </h1>
         <p className="text-[15px] text-[#5c5178] font-medium m-0">
           מכינים את החדרים, המשחקים והקולות…

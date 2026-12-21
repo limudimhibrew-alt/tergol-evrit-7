@@ -63,7 +63,7 @@ export function WorksheetModal({ kind, topicId, activeSets, onClose }: Worksheet
       a.click();
       document.body.removeChild(a);
       window.setTimeout(() => URL.revokeObjectURL(url), 1000);
-      setNote('✔ הקובץ ירד למחשב. פתחו אותו – חלון ההדפסה ייפתח אוטומטית.');
+      setNote('✔ הקובץ הורד למחשב. פתחו אותו – חלון ההדפסה ייפתח אוטומטית.');
     } catch {
       setNote('ההורדה נחסמה בדפדפן. נסו ללחוץ על כפתור ההדפסה.');
     }

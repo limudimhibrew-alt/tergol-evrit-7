@@ -603,7 +603,7 @@ export function MockExamView({
                     : 'bg-[#fffaf2] border-[#ecdcc8] text-[#2a1526]'
                 }`}
               >
-                ⏱️ {timerRunning ? `עצור שעון (${formatClock(secondsLeft)})` : `הפעל טיימר (${formatClock(secondsLeft)})`}
+                ⏱️ {timerRunning ? `עצור טיימר (${formatClock(secondsLeft)})` : `הפעל טיימר (${formatClock(secondsLeft)})`}
               </button>
               <a
                 href={meta.pdfUrl}
@@ -1921,7 +1921,7 @@ export function MockExamView({
 
                   <div className="bg-[#fffaf2] border border-[#ecdcc8] rounded-xl p-4">
                     <div className="font-bold mb-2">
-                      12. על פי פסקה 2, היכרות בין שכנים יכולה לתרום ל: סמנו את <u>כל</u> התשובות
+                      12. על פי פסקה 2, למה יכולה לתרום היכרות בין שכנים? סמנו את <u>כל</u> התשובות
                       הנכונות.{' '}
                       <span className="text-[14px] font-normal text-[#6e5866]">(3 נקודות)</span>
                     </div>
@@ -2059,7 +2059,7 @@ export function MockExamView({
                     options={[
                       'ממעשה קטן לשיתוף פעולה',
                       'סכנות בחדר המדרגות',
-                      'שכנים שאינם מכירים',
+                      'שכנים שאינם מכירים זה את זה',
                       'למה אנשים עוברים דירה?',
                     ]}
                     value={answers.q17}
@@ -2967,7 +2967,7 @@ export function MockExamView({
 
             <div className="bg-[#fffaf2] border border-[#ecdcc8] rounded-xl p-4">
               <b className="block mb-2 text-[#4b2147]">
-                תוכלו להיעזר בשאלות המנחות (סמנו V על מה שכללתם במכתב):
+                תוכלו להיעזר בשאלות המנחות (סמנו V ליד מה שכללתם במכתב):
               </b>
               <div className="space-y-1.5">
                 {writingPrompts.map((prompt, idx) => (

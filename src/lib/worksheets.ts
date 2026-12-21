@@ -87,9 +87,9 @@ export interface ActiveSetsMap {
 function renderHeader(title: string, subtitle: string, topicLabel: string, isTeacherKey?: boolean): string {
   return `<div class="wh">
     <div style="display:flex;align-items:center;gap:10px">
-      <img src="${LOGO_URL}" alt="מאגר תרגול עברית" onerror="this.style.display='none'" style="width:44px;height:44px;border-radius:50%;object-fit:contain;border:1px solid #ecdcc8;background:#fff;padding:1px" />
+      <img src="${LOGO_URL}" alt="מאגר תרגולים בעברית" onerror="this.style.display='none'" style="width:44px;height:44px;border-radius:50%;object-fit:contain;border:1px solid #ecdcc8;background:#fff;padding:1px" />
       <div>
-        <div class="b">מאגר תרגול עברית</div>
+        <div class="b">מאגר תרגולים בעברית</div>
         <div class="s">כיתה ז׳ · רמה A2</div>
       </div>
     </div>
@@ -343,7 +343,7 @@ export function buildWorksheet(
           `<p><b>חלק א׳ – הבנת הנשמע (20 נק׳):</b> שני קטעי האזנה (פח המחזור של רים ויוסף + הודעה ממועצת התלמידים), שאלות 1–7.</p>
            <p><b>חלק ב׳ – הבנת הנקרא וכשירויות לשון (60 נק׳):</b> הטקסט "יוזמה קטנה, שינוי גדול" (פסקאות 1–5), שאלות 8–29.</p>
            <p><b>חלק ג׳ – הבעה בכתב (20 נק׳):</b> שאלה 30 – כתיבת מכתב אישי לחבר/ה על יוזמה קטנה בבית הספר בהיקף של 6–8 שורות.</p>
-           <div class="tr"><b>פסקה לדוגמה מהטקסט:</b><br>בכל בית ספר יש דברים שאפשר לשפר. לפעמים התלמידים מרגישים שחסר משהו, אבל הם לא יודעים מה לעשות. יוזמה היא רעיון חדש שאדם מתחיל בעצמו, כדי לפתור בעיה או צורך.</div>`
+           <div class="tr"><b>פסקה לדוגמה מהטקסט:</b><br>בכל בית ספר יש דברים שאפשר לשפר. לפעמים התלמידים מרגישים שחסר משהו, אבל הם לא יודעים מה לעשות. יוזמה היא רעיון חדש שאדם מתחיל בעצמו, כדי לפתור בעיה או לענות על צורך.</div>`
         );
       }
       if (topicId === 'topic-2-neighborly-relations') {
@@ -361,7 +361,7 @@ export function buildWorksheet(
         'המבחן המלא (11 עמודים) זמין להדפסה ישירה מתוך קובץ ה־PDF או לתרגול מקוון בתחנת מבחן הדמה.',
         `<p><b>חלק א׳ – הבנת הנשמע (20 נק׳):</b> שני קטעי האזנה (המקלובה של סבתא ולינא + הודעה על שוק המאכלים), שאלות 1–7.</p>
          <p><b>חלק ב׳ – הבנת הנקרא וכשירויות לשון (60 נק׳):</b> הטקסט "לכל מאכל יש סיפור" (פסקאות 1–5), שאלות 8–29.</p>
-         <p><b>חלק ג׳ – הבעה בכתב (20 נק׳):</b> שאלה 30 – כתיבת מכתב אישי לחבר/ה בהיקף של 6–8 שורות.</p>
+         <p><b>חלק ג׳ – הבעה בכתב (20 נק׳):</b> שאלה 30 – כתיבת מכתב אישי לחבר/ה על מאכל מסורתי במשפחה בהיקף של 6–8 שורות.</p>
          <div class="tr"><b>פסקה לדוגמה מהטקסט:</b><br>בכל משפחה יש מאכלים מיוחדים שאוכלים בחגים, בשבתות או בארוחות משפחתיות. מאכל מסורתי הוא מאכל שעובר מדור לדור: סבתא מלמדת את אמא, ואמא מלמדת את הילדים.</div>`
       );
     },
@@ -461,7 +461,7 @@ export function buildWorksheet(
       .join('');
 
     return {
-      title: 'מאגר כל המילים להדפסה - כל היחידות (כיתה ז)',
+      title: 'מאגר כל המילים להדפסה - כל היחידות (כיתה ז׳)',
       html: pagesHtml,
     };
   }

@@ -361,7 +361,7 @@ export function FlashcardsView({
                 onClick={() => goTo(idx + 1)}
                 className="min-h-[42px] px-5 py-2 rounded-xl bg-[#6d28d9] text-white font-bold cursor-pointer"
               >
-                מילה הבאה ←
+                המילה הבאה ←
               </button>
             </div>
           </div>
