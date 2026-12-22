@@ -1,0 +1,41 @@
+# Makes the site's audio files once, at night, within the free voice quota.
+# Each run continues where the last one stopped, until every text has a file.
+name: Make audio files
+on:
+  schedule:
+    - cron: '0 20 * * *'   # 22:00 Israel time
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: 'How many texts to make (empty = all that are missing)'
+        required: false
+permissions:
+  contents: write
+concurrency:
+  group: tts-audio
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-audit --no-fund --legacy-peer-deps
+      - run: npx tsx scripts/tts-items.ts
+      - name: Open the tts-audio branch
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git fetch --depth=1 origin tts-audio; then
+            git worktree add audio-branch FETCH_HEAD
+          else
+            git worktree add --detach audio-branch
+            git -C audio-branch checkout --orphan tts-audio
+            git -C audio-branch rm -rfq .
+          fi
+      - name: Make missing audio
+        env:
+          TTS_LIMIT: ${{ inputs.limit || '100000' }}
+        run: python3 scripts/make-tts-audio.py tts-items.json audio-branch/tts

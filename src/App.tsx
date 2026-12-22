@@ -220,7 +220,7 @@ export default function App() {
   // Subscribe to TTS errors & check server health
   useEffect(() => {
     const unsub = subscribeTts((status, err) => {
-      if (status === 'error' && err) setTtsError(err);
+      if ((status === 'error' || status === 'loading') && err) setTtsError(err);
       else if (status === 'playing' || status === 'loading') setTtsError(null);
     });
     void wakeApi();
