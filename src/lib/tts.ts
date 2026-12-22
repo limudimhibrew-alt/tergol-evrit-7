@@ -285,6 +285,16 @@ export async function speakLines(
       }
     }
     if (!audioUrl) {
+      // Short words and sentences: the device's own Hebrew voice is instant, free and unlimited.
+      // The voice service's small free quota is kept for the long listening passages.
+      const totalChars = lines.reduce((n, l) => n + String(l.text ?? '').length, 0);
+      if (lines.length === 1 && totalChars <= 220) {
+        if (await speakWithBrowserFallback(lines, token, profileId)) {
+          onDone?.();
+          return;
+        }
+        if (token !== playbackToken) return;
+      }
       if (Date.now() < rateLimitUntil) {
         if (await speakWithBrowserFallback(lines, token, profileId)) {
           onDone?.();
@@ -312,7 +322,11 @@ export async function speakLines(
         const waitMs = rateLimitUntil - Date.now();
         if (waitMs > 0) {
           if (waitMs > MAX_WAIT_SECONDS * 1000) break;
-          notify('loading', `השמע בדרך… ממתינים כ־${Math.ceil(waitMs / 1000)} שניות`);
+          notify(
+            'loading',
+            `השמע בדרך… ממתינים כ־${Math.ceil(waitMs / 1000)} שניות.` +
+              (findHebrewVoice() ? '' : ' (במחשב הזה אין קול עברי מובנה. בדפדפן Edge או בטלפון השמע מיידי.)')
+          );
           await sleep(waitMs);
           if (token !== playbackToken) return;
           notify('loading', null);

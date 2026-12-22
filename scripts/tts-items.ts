@@ -40,6 +40,10 @@ for (const [k, v] of Object.entries(EX) as any[]) {
   if (k.startsWith('EXAM_PARAGRAPHS_')) one(v.map((p: any) => p.text).join(' '));
 }
 
-const out = [...items].map(([id, lines]) => ({ id, lines }));
+// Long listening passages first: short texts can also use the device's own voice
+const size = (lines: { t: string }[]) => (lines.length > 1 ? 10000 : 0) + lines.reduce((n, l) => n + l.t.length, 0);
+const out = [...items]
+  .map(([id, lines]) => ({ id, lines }))
+  .sort((a, b) => size(b.lines) - size(a.lines));
 writeFileSync('tts-items.json', JSON.stringify(out));
 console.log(`${out.length} texts, ${out.reduce((n, i) => n + i.lines.reduce((m, l) => m + l.t.length, 0), 0)} characters`);
