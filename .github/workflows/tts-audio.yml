@@ -4,6 +4,13 @@ name: Make audio files
 on:
   schedule:
     - cron: '0 20 * * *'   # 22:00 Israel time
+  push:
+    branches: [main]
+    paths:
+      - 'src/data/**'
+      - 'scripts/tts-items.ts'
+      - 'scripts/make-tts-audio.py'
+      - '.github/workflows/tts-audio.yml'
   workflow_dispatch:
     inputs:
       limit:
