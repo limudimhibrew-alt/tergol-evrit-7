@@ -24,11 +24,15 @@ jobs:
   make:
     runs-on: ubuntu-latest
     timeout-minutes: 345
+    defaults:
+      run:
+        shell: bash -eo pipefail {0}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
       - run: npm install --no-audit --no-fund --legacy-peer-deps
       - run: npx tsx scripts/tts-items.ts
       - name: Open the tts-audio branch
@@ -45,4 +49,9 @@ jobs:
       - name: Make missing audio
         env:
           TTS_LIMIT: ${{ inputs.limit || '100000' }}
-        run: python3 scripts/make-tts-audio.py tts-items.json audio-branch/tts
+        run: python3 scripts/make-tts-audio.py tts-items.json audio-branch/tts 2>&1 | tee audio-branch/last-run.log
+      - name: Save the run log
+        if: always()
+        run: |
+          cd audio-branch
+          git add -A && git commit -q -m "Run log" && git push -q origin HEAD:tts-audio || true

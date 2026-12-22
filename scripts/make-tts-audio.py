@@ -49,7 +49,7 @@ for _ in range(20):
         time.sleep(10)
 
 todo = [i for i in items if not os.path.exists(os.path.join(OUT_DIR, i['id'] + '.mp3'))][:LIMIT]
-print(f'{len(items)} texts, {len(todo)} still need audio')
+print(f'{len(items)} texts, {len(todo)} still need audio', flush=True)
 made, busy_in_a_row = 0, 0
 for item in todo:
     if time.time() > DEADLINE:
@@ -71,12 +71,16 @@ for item in todo:
         print('Daily quota reached; will continue on the next run.')
         break
     if status != 200:
-        print('skip', item['id'], status, data[:120])
+        print('skip', item['id'], status, data[:120], flush=True)
         time.sleep(5)
         continue
     busy_in_a_row = 0
-    mp3 = subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', 'pipe:0', '-ac', '1', '-b:a', '48k', '-f', 'mp3', 'pipe:1'],
-                         input=data, capture_output=True, check=True).stdout
+    try:
+        mp3 = subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', 'pipe:0', '-ac', '1', '-b:a', '48k', '-f', 'mp3', 'pipe:1'],
+                             input=data, capture_output=True, check=True).stdout
+    except Exception as e:
+        print('convert failed', item['id'], e, flush=True)
+        continue
     open(os.path.join(OUT_DIR, item['id'] + '.mp3'), 'wb').write(mp3)
     made += 1
     if made % 15 == 0:
