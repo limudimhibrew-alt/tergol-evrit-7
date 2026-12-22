@@ -30,6 +30,7 @@ import {
   stampKey,
 } from './data/topics';
 import { API_BASE, wakeApi } from './lib/api';
+import HebrewVoiceHelp from './components/HebrewVoiceHelp';
 import { triggerReaction } from './lib/reactions';
 import { playCorrect } from './lib/sfx';
 import { setTtsRate, stopTts, subscribeTts } from './lib/tts';
@@ -566,6 +567,7 @@ export default function App() {
           data-design={progress.design}
           className="min-h-screen flex flex-col bg-gradient-to-b from-[#fffaf2] via-[#f9f6ff] to-[#ecfeff] text-[var(--ink)]"
         >
+          <HebrewVoiceHelp />
           <main className="flex-1 flex flex-col items-center justify-center px-4 py-5 sm:py-8">
             <div className="max-w-[960px] w-full mx-auto space-y-5">
               <motion.div
@@ -687,6 +689,7 @@ export default function App() {
         data-design={progress.design}
         className="min-h-screen flex flex-col bg-[var(--bg)] text-[var(--ink)] transition-colors duration-200"
       >
+        <HebrewVoiceHelp />
         <header
           className={`border-b border-[var(--line)] py-3.5 px-4 ${
             isTeacher
